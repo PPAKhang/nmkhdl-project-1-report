@@ -2,16 +2,34 @@
 
 **Group 18 — Milestone report**
 
-Báo cáo này ghi nhận quá trình thu thập, phân tích cấu trúc và chuẩn hóa dữ liệu bài báo arXiv qua các milestone. Milestone 1 trình bày discovery, source crawling, reference crawling, chất lượng dữ liệu và hiệu năng. Milestone 2 bổ sung parsing và standardization; Milestone 3 hoàn thiện matching và xuất bản dataset.
+Báo cáo ghi nhận quy trình thu thập, phân tích cấu trúc, chuẩn hóa và đối sánh tài liệu tham khảo từ arXiv qua ba milestone.
 
-> **Phạm vi số liệu:** Các kết quả được ghi rõ theo từng shard thành viên. Số liệu Member 5 trong chương M1 không đại diện cho toàn bộ 25.000 paper IDs của nhóm.
+## Phạm vi báo cáo
 
-## Trạng thái báo cáo
+Các kết quả được trình bày theo từng shard thành viên. Số liệu Member 5 không đại diện cho toàn bộ 25.000 paper IDs của nhóm.
 
-- Milestone 1: nội dung và số liệu shard Member 5 đang được hoàn thiện; benchmark Colab và tổng hợp toàn nhóm cần bổ sung khi có artifact xác thực.
-- Milestone 2: cấu trúc chương đã chuẩn bị; nội dung sẽ được bổ sung từ kết quả parsing/standardization thực tế.
-- Milestone 3: sẽ cập nhật sau khi hoàn tất matching và chuẩn bị dataset.
+## Trạng thái các milestone
 
-## Quy ước
+- **Milestone 1 — Data collection:** Hoàn thành discovery, source crawling và reference crawling cho shard Member 5 với 5.000 paper IDs.
+- **Milestone 2 — Parsing and standardization:** Đã hoàn thành parsing và xuất các bảng papers, references, elements, hierarchy và bibtex.
+- **Milestone 3 — Matching:** Đã thực hiện manual labeling, automatic labeling, publication-level split, huấn luyện và đánh giá sáu mô hình; đã xuất và kiểm định prediction dataset.
 
-Mọi số liệu phải truy nguyên được về manifest, summary, validation report hoặc log benchmark. Không suy diễn các trường còn thiếu và không biến kết quả shard cá nhân thành kết quả toàn nhóm.
+## Kết quả chính của Member 5
+
+| Hạng mục | Kết quả |
+|---|---:|
+| Publications | 5.000 |
+| References | 92.563 |
+| Elements | 2.170.295 |
+| Hierarchy records | 3.073.796 |
+| BibTeX entries | 1.206.910 |
+| Manual labels | 100 |
+| Automatic labels | 57.679 |
+| Prediction rows | 57.779 |
+| Prediction shards | 12 |
+
+Dataset và các artifact M3 được lưu tại [Hugging Face — Member 5](https://huggingface.co/datasets/HollamickDawn/nmkhdl-project-1-member-5).
+
+## Quy ước báo cáo
+
+Mọi số liệu phải truy nguyên được về manifest, summary, validation report hoặc log. Không suy diễn các trường còn thiếu, không biến kết quả shard cá nhân thành kết quả toàn nhóm và cần phân biệt rõ kết quả thực nghiệm với kết luận về chất lượng mô hình.

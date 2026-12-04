@@ -1,18 +1,18 @@
 # Introduction to Data Science — arXiv Project
 
-**Group 18 — Milestone report**
+**Group 18 — Milestone Report**
 
-Báo cáo ghi nhận quy trình thu thập, phân tích cấu trúc, chuẩn hóa và đối sánh tài liệu tham khảo từ arXiv qua ba milestone.
+Báo cáo trình bày quy trình thu thập, phân tích cấu trúc, chuẩn hóa và đối sánh tài liệu tham khảo từ arXiv qua ba milestone.
 
 ## Phạm vi báo cáo
 
-Các kết quả được trình bày theo từng shard thành viên. Số liệu Member 5 không đại diện cho toàn bộ 25.000 paper IDs của nhóm.
+Các kết quả định lượng trong phần này được ghi nhận từ shard của Member 5. Đây không phải số liệu tổng hợp của toàn bộ nhóm hoặc toàn bộ 25.000 paper IDs. Những kết quả ở cấp nhóm chỉ được kết luận khi có dữ liệu tổng hợp và bằng chứng kiểm định tương ứng.
 
 ## Trạng thái các milestone
 
 - **Milestone 1 — Data collection:** Hoàn thành discovery, source crawling và reference crawling cho shard Member 5 với 5.000 paper IDs.
-- **Milestone 2 — Parsing and standardization:** Đã hoàn thành parsing và xuất các bảng papers, references, elements, hierarchy và bibtex.
-- **Milestone 3 — Matching:** Đã thực hiện manual labeling, automatic labeling, publication-level split, huấn luyện và đánh giá sáu mô hình; đã xuất và kiểm định prediction dataset.
+- **Milestone 2 — Parsing and standardization:** Hoàn thành parsing và xuất các bảng papers, references, elements, hierarchy và bibtex.
+- **Milestone 3 — Matching:** Thực hiện manual labeling, automatic labeling, publication-level split, huấn luyện và đánh giá sáu mô hình; hoàn thành xuất và kiểm định prediction dataset.
 
 ## Kết quả chính của Member 5
 
@@ -25,11 +25,9 @@ Các kết quả được trình bày theo từng shard thành viên. Số liệ
 | BibTeX entries | 1.206.910 |
 | Manual labels | 100 |
 | Automatic labels | 57.679 |
-| Prediction rows | 57.779 |
+| Prediction rows (final export) | 58.052 |
 | Prediction shards | 12 |
 
-Dataset và các artifact M3 được lưu tại [Hugging Face — Member 5](https://huggingface.co/datasets/HollamickDawn/nmkhdl-project-1-member-5).
+Manual labels và automatic labels là thống kê của quá trình gán nhãn; prediction rows là số bản ghi trong dataset xuất cuối cùng. Hai loại số liệu này không được xem là cùng một đại lượng.
 
-## Quy ước báo cáo
-
-Mọi số liệu phải truy nguyên được về manifest, summary, validation report hoặc log. Không suy diễn các trường còn thiếu, không biến kết quả shard cá nhân thành kết quả toàn nhóm và cần phân biệt rõ kết quả thực nghiệm với kết luận về chất lượng mô hình.
+Dataset và các artifact M3 của Member 5 được lưu tại [Hugging Face — Member 5](https://huggingface.co/datasets/HollamickDawn/nmkhdl-project-1-member-5).

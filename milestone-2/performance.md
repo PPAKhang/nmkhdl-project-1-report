@@ -1,175 +1,53 @@
-# \# Hiệu năng xử lý (Performance Evaluation)
+﻿# Đánh giá hiệu năng (Performance Evaluation)
 
-# 
+## 1. Môi trường thực nghiệm
 
-# \## 1. Mục tiêu đánh giá
+Các kết quả trong phần này thuộc shard Member 5, với dữ liệu đầu vào từ 5.000 publications. Các bảng đầu ra được tạo và lưu thành nhiều tệp để phục vụ kiểm tra và sử dụng ở các bước tiếp theo.
 
-# 
+Hiện chưa có log benchmark đầy đủ để xác nhận cấu hình CPU, RAM và thời gian thực thi của lần chạy chính thức. Vì vậy, báo cáo không tự gán cấu hình phần cứng hoặc môi trường chạy khi chưa có bằng chứng.
 
-# Trang này đánh giá quy mô đầu ra và khả năng tổ chức dữ liệu của pipeline Milestone 2.
+## 2. Phương pháp đánh giá hiệu năng
 
-# 
+Hiệu năng của quy trình parsing có thể được đánh giá qua các nhóm chỉ số:
 
-# Các tiêu chí được xem xét:
+- Tổng thời gian thực thi từ đầu đến cuối.
+- Thời gian xử lý trung bình trên mỗi publication.
+- Mức sử dụng RAM tối đa.
+- Dung lượng lưu trữ dữ liệu đầu ra.
 
-# \- Số lượng bản ghi được tạo ra.
+Các chỉ số này cần được đo trong cùng một môi trường và cùng một lần chạy để bảo đảm khả năng so sánh.
 
-# \- Số lượng tệp Parquet.
+## 3. Tổng thời gian thực thi (End-to-end Running Time)
 
-# \- Quy mô dữ liệu của từng bảng.
+Chưa có log thời gian bắt đầu và kết thúc của toàn bộ pipeline M2 để xác định tổng thời gian thực thi. Do đó, không đưa ra con số runtime ước lượng.
 
-# \- Khả năng chia nhỏ dữ liệu để lưu trữ và xử lý.
+## 4. Thời gian xử lý trung bình trên mỗi Publication
 
-# 
+Chưa có tổng thời gian thực thi đã xác nhận và log phân bố thời gian theo publication. Vì vậy, chưa thể tính thời gian trung bình đáng tin cậy trên mỗi publication.
 
-# Do chưa có số đo benchmark đầy đủ, báo cáo không đưa ra kết luận định lượng về thời gian chạy, mức sử dụng CPU hoặc RAM.
+## 5. Mức sử dụng bộ nhớ RAM tối đa
 
-# 
+Chưa có log đo RAM cực đại trong quá trình parsing. Không sử dụng dung lượng các tệp đầu ra để suy ra mức sử dụng RAM.
 
-# \## 2. Quy mô dữ liệu đầu ra
+## 6. Dung lượng lưu trữ dữ liệu đầu ra
 
-# 
+Dung lượng dữ liệu đầu ra của Member 5 được ghi nhận như sau:
 
-# Kết quả xử lý của Member 5:
+| Bảng | Số lượng bản ghi | Số tệp | Dung lượng |
+|---|---:|---:|---:|
+| Papers | 5.000 | 1 | 0,71 MB |
+| References | 92.563 | 19 | 15,54 MB |
+| Elements | 2.170.295 | 435 | 205,03 MB |
+| Hierarchy | 3.073.796 | 615 | 57,06 MB |
+| BibTeX | 1.206.910 | 242 | 137,09 MB |
+| **Tổng** | **6.548.474** | **1.312** | **415,43 MB** |
 
-# 
+Tổng dung lượng là tổng của năm bảng được liệt kê. Đây là dung lượng dữ liệu đầu ra đã ghi nhận, không phải peak disk hoặc tổng dung lượng toàn bộ môi trường chạy.
 
-# | Bảng | Số bản ghi | Số tệp | Dung lượng |
+## 7. Phân tích và đánh giá hiệu năng
 
-# |---|---:|---:|---:|
+Elements là bảng có dung lượng lớn nhất với 205,03 MB. Hierarchy có số lượng bản ghi lớn nhất với 3.073.796 bản ghi nhưng dung lượng 57,06 MB. BibTeX có 1.206.910 bản ghi với dung lượng 137,09 MB.
 
-# | papers | 5.000 | 1 | 0,71 MB |
+Kết quả cho thấy quy trình tạo ra nhiều dữ liệu có cấu trúc từ source ban đầu. Tuy nhiên, chưa đủ bằng chứng để kết luận về tốc độ xử lý hoặc mức tiêu thụ tài nguyên.
 
-# | references | 92.563 | 19 | 15,54 MB |
-
-# | elements | 2.170.295 | 435 | 205,03 MB |
-
-# | hierarchy | 3.073.796 | 615 | 57,06 MB |
-
-# | bibtex | 1.206.910 | 242 | 137,09 MB |
-
-# | \*\*Tổng\*\* | \*\*6.548.564\*\* | \*\*1.312\*\* | \*\*415,43 MB\*\* |
-
-# 
-
-# Dung lượng là số liệu ghi nhận tại thời điểm kiểm tra các bảng đầu ra cục bộ. Không nên xem đây là dung lượng của toàn bộ source archive hoặc toàn bộ dữ liệu trên Hugging Face.
-
-# 
-
-# \## 3. Phân bố số lượng bản ghi
-
-# 
-
-# <escape>```</escape>mermaid
-
-# pie showData
-
-# &#x20;   title Phân bố bản ghi theo bảng
-
-# &#x20;   "papers" : 5000
-
-# &#x20;   "references" : 92563
-
-# &#x20;   "elements" : 2170295
-
-# &#x20;   "hierarchy" : 3073796
-
-# &#x20;   "bibtex" : 1206910
-
-# <escape>```</escape>
-
-# 
-
-# Bảng `hierarchy` có số bản ghi lớn nhất, tiếp theo là `elements` và `bibtex`. Điều này cho thấy phần dữ liệu cấu trúc và nội dung chiếm phần lớn quy mô đầu ra.
-
-# 
-
-# \## 4. Phân bố các loại element
-
-# 
-
-# | Loại | Số bản ghi |
-
-# |---|---:|
-
-# | sentence | 1.812.750 |
-
-# | formula | 191.335 |
-
-# | heading | 99.713 |
-
-# | figure | 51.989 |
-
-# | document | 7.013 |
-
-# | \*\*Tổng\*\* | \*\*2.170.800\*\* |
-
-# 
-
-# Các loại element phản ánh những thành phần nội dung khác nhau được nhận diện trong tài liệu khoa học. Sentence chiếm tỷ trọng lớn nhất.
-
-# 
-
-# \*Lưu ý:\* Tổng theo bảng phân loại trên là 2.162.800? Cần đối chiếu lại số liệu thống kê trước khi sử dụng bảng này trong bản báo cáo cuối cùng.
-
-# 
-
-# \## 5. Đánh giá tổ chức lưu trữ
-
-# 
-
-# Việc chia dữ liệu thành nhiều tệp Parquet có một số lợi ích:
-
-# \- Hạn chế kích thước của từng tệp.
-
-# \- Thuận tiện khi đọc và xử lý từng phần dữ liệu.
-
-# \- Hỗ trợ phân phối dữ liệu cho các bước phân tích tiếp theo.
-
-# \- Dễ dàng kiểm tra số lượng và tính toàn vẹn của các tệp đầu ra.
-
-# 
-
-# Tuy nhiên, số lượng tệp lớn cũng làm tăng chi phí quản lý metadata và thao tác trên hệ thống tệp. Vì vậy, cần cân nhắc kích thước shard khi thiết kế pipeline.
-
-# 
-
-# \## 6. Giới hạn của phép đo
-
-# 
-
-# Hiện chưa có số liệu benchmark đáng tin cậy cho các chỉ tiêu sau:
-
-# 
-
-# | Chỉ tiêu | Trạng thái |
-
-# |---|---|
-
-# | Thời gian parsing tổng thể | Chưa đo được |
-
-# | Thời gian xử lý trung bình mỗi publication | Chưa đo được |
-
-# | Peak RAM | Chưa đo được |
-
-# | CPU utilization | Chưa đo được |
-
-# | Peak disk usage | Chưa đo được |
-
-# | Throughput (publications/second) | Chưa đo được |
-
-# 
-
-# Do đó, không thể kết luận pipeline nhanh hay chậm chỉ dựa trên số lượng bản ghi và dung lượng đầu ra.
-
-# 
-
-# \## 7. Kết luận
-
-# 
-
-# Pipeline Milestone 2 của Member 5 tạo ra 6.548.564 bản ghi, được tổ chức trong 1.312 tệp Parquet với dung lượng đầu ra cục bộ khoảng 415,43 MB.
-
-# 
-
-# Kết quả cho thấy pipeline có khả năng xử lý và tổ chức một tập dữ liệu lớn thành các bảng có cấu trúc. Tuy nhiên, cần bổ sung benchmark thời gian chạy và tài nguyên hệ thống nếu muốn đánh giá hiệu năng tính toán một cách đầy đủ.
+Để hoàn thiện đánh giá hiệu năng, cần chạy benchmark có ghi nhận runtime, RAM cực đại và dung lượng đĩa sử dụng trong cùng một môi trường thực nghiệm.

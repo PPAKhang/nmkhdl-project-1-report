@@ -2,88 +2,58 @@
 
 ## 1. Mục tiêu
 
-Milestone 3 xây dựng quy trình đối sánh tài liệu tham khảo giữa các mục BibTeX và các bài báo arXiv đã thu thập. Quy trình gồm gán nhãn, chia tập dữ liệu, huấn luyện và đánh giá mô hình, sau đó xuất kết quả dự đoán.
+Milestone 3 xây dựng quy trình đối sánh các mục BibTeX với references trong các bài báo arXiv. Quy trình bao gồm gán nhãn, chia tập dữ liệu, huấn luyện mô hình matching, đánh giá và xuất kết quả dự đoán.
 
 ## 2. Phạm vi dữ liệu
 
-Báo cáo này trình bày kết quả shard cá nhân Member 5, gồm 5.000 bài báo thuộc phạm vi đã phân công ở M1.
-
-Dữ liệu đầu vào sử dụng các bảng BibTeX và references được tạo ở M2, kết hợp nhãn thủ công và nhãn tự động.
-
-## 3. Kết quả gán nhãn
-
-| Loại nhãn | Số lượng |
-|---|---:|
-| Manual labels | 100 |
-| Publications được gán nhãn thủ công | 5 |
-| Automatic labels | 57.679 |
-| Publications được gán nhãn tự động | 600 |
-| Automatic matches | 12.079 |
-| Tỷ lệ automatic match | 20,94% |
-
-Mỗi publication trong tập manual có 20 nhãn. Hai tập publication manual và automatic không giao nhau.
-
-Tỷ lệ automatic match được tính trên tổng số automatic labels. Đây là tỷ lệ nhãn có đối sánh arXiv, không phải độ chính xác của mô hình.
-
-## 4. Chia tập dữ liệu
-
-Dữ liệu được chia theo publication để tránh các entries thuộc cùng một bài báo xuất hiện ở nhiều partition.
-
-| Partition | Tổng publications | Manual | Automatic |
-|---|---:|---:|---:|
-| Train | 483 | 3 | 480 |
-| Valid | 61 | 1 | 60 |
-| Test | 61 | 1 | 60 |
-
-Seed sử dụng: `42`.
-
-## 5. Huấn luyện và lựa chọn mô hình
-
-Quy trình thử nghiệm sáu phương pháp:
-
-- Heuristic ranker
-- Pairwise logistic
-- Logistic regression với C = 1.0
-- Logistic regression với C = 0.2
-- Random forest
-- Histogram gradient boosting
-
-Mô hình được lựa chọn tự động dựa trên kết quả validation. Kết quả lựa chọn là `pairwise_logistic`.
-
-## 6. Kết quả đánh giá
-
-| Model | Valid MRR@5 | Test MRR@5 |
-|---|---:|---:|
-| Heuristic ranker | 0,2503 | 0,2590 |
-| Pairwise logistic | 0,2505 | 0,2589 |
-| Logistic C=1.0 | 0,2505 | 0,2590 |
-| Logistic C=0.2 | 0,2505 | 0,2590 |
-| Random forest | 0,2505 | 0,2590 |
-| Histogram gradient boosting | 0,2504 | 0,2589 |
-
-Các mô hình có kết quả rất gần nhau. Pairwise logistic được chọn theo tiêu chí validation của pipeline, nhưng mức cải thiện so với heuristic ranker rất nhỏ. Vì vậy, chưa có cơ sở để kết luận mô hình học được ưu thế đáng kể.
-
-## 7. Kết quả dự đoán
+Member 5 được phân công 5.000 bài báo ở M1. Tuy nhiên, số liệu prediction export trong lần chạy M3 final có phạm vi riêng:
 
 | Chỉ tiêu | Kết quả |
 |---|---:|
-| Tổng prediction rows | 57.779 |
-| Số Parquet shards | 12 |
-| Tổng dung lượng | Khoảng 1,74 MB |
-| Kiểm định predictions | Passed |
-| Model artifact | `matching_model.pkl` |
+| Publications trong prediction export | 605 |
+| Prediction rows | 58.052 |
+| Parquet shards | 12 |
+| Train rows | 57.820 |
+| Validation rows | 105 |
+| Test rows | 127 |
 
-Các predictions được lưu thành các Parquet shards trong thư mục `tables/predictions` của data repository cá nhân.
+Do đó, 5.000 publications là phạm vi shard được giao ở M1, còn 605 publications là số publication xuất hiện trong prediction export M3 của Member 5. Hai số liệu mô tả hai phạm vi khác nhau.
 
-## 8. Artifact
+## 3. Gán nhãn
 
-Các artifact M3 được lưu trong Hugging Face Dataset:
+Thông tin về manual labels, automatic labels và publication-level split được trình bày tại [Gán nhãn và chia tập dữ liệu](labeling-and-split.md).
 
-- `reports/member-5/manual_labels.json`
-- `reports/member-5/auto_labels.json`
-- `reports/member-5/split_manifest.json`
-- `reports/member-5/m3_eval_report.json`
-- `reports/member-5/matching_model.pkl`
-- `data/predictions/`
+Lưu ý: lần chạy M3 final sử dụng các file nhãn đầu vào trong thư mục QA group input. Không mặc định các thống kê của file nhãn local hiện tại là thống kê chính xác của lần chạy này nếu chưa đối chiếu file đầu vào.
 
-Dataset: [Member 5 — arXiv Project](https://huggingface.co/datasets/HollamickDawn/nmkhdl-project-1-member-5)
+## 4. Huấn luyện và lựa chọn mô hình
+
+Pipeline lựa chọn mô hình **`pairwise_logistic`** theo kết quả validation trong báo cáo M3 final.
+
+## 5. Kết quả đánh giá
+
+| Metric | Validation | Test |
+|---|---:|---:|
+| MRR – matched entries only | 1,0000 | 1,0000 |
+| MRR – all labeled entries | 0,7073 | 0,8846 |
+| Hit rate – all labeled entries | 0,7073 | 0,8846 |
+| Total labeled queries | 82 | 104 |
+| Hits | 58 | 92 |
+| Unranked | 24 | 12 |
+
+MRR = 1,0000 trên matched entries only chỉ áp dụng cho các entry có ground truth xuất hiện trong candidate list. Không được diễn giải chỉ số này thành kết quả hoàn hảo trên toàn bộ labeled entries.
+
+Chi tiết xem [Huấn luyện và đánh giá mô hình](model-evaluation.md).
+
+## 6. Kết quả dự đoán
+
+Prediction export của Member 5 gồm 58.052 rows, chia thành 12 Parquet shards. Kết quả kiểm định kỹ thuật được ghi nhận `valid: true`, không có errors hoặc warnings.
+
+Chi tiết xem [Prediction và hạn chế](limitations-and-predictions.md).
+
+## 7. Artifact
+
+Các artifact M3 gồm evaluation report, split manifest, model artifact và prediction Parquet shards. Dataset cá nhân Member 5:
+
+[HollamickDawn/nmkhdl-project-1-member-5](https://huggingface.co/datasets/HollamickDawn/nmkhdl-project-1-member-5)
+
+Notebook phân tích kết quả: [Member 5 – M3 Prediction and Evaluation](member-5-evaluation.ipynb).

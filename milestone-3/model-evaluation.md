@@ -1,24 +1,35 @@
 ﻿# Huấn luyện và đánh giá mô hình
 
-## 1. Các mô hình
+## 1. Mô hình được lựa chọn
 
-Pipeline thử nghiệm heuristic ranker, pairwise logistic, hai cấu hình logistic regression, random forest và histogram gradient boosting.
+Theo báo cáo M3 final ngày 04/12/2026, mô hình được lựa chọn là **`pairwise_logistic`**.
+
+Mô hình thực hiện xếp hạng các candidate references cho từng citation. Kết quả được đánh giá trên hai partition validation và test.
 
 ## 2. Chỉ số đánh giá
 
-MRR@5 đo thứ hạng nghịch đảo của kết quả đúng trong năm ứng viên đầu tiên. Hit rate@5 đo tỷ lệ truy vấn có kết quả đúng xuất hiện trong top 5.
+- **MRR (Mean Reciprocal Rank):** đo thứ hạng nghịch đảo của candidate đúng.
+- **Matched entries only:** chỉ tính các entry có ground truth xuất hiện trong danh sách candidate.
+- **All labeled entries:** tính trên toàn bộ labeled queries, bao gồm cả các query không có kết quả được xếp hạng.
+- **Hit rate:** tỷ lệ labeled queries có kết quả được xếp hạng thành công.
 
-## 3. Kết quả
+Cần phân biệt MRR trên matched entries only với MRR trên toàn bộ labeled entries vì hai chỉ số sử dụng phạm vi query khác nhau.
 
-| Model | Valid MRR@5 | Test MRR@5 |
+## 3. Kết quả Member 5
+
+| Metric | Validation | Test |
 |---|---:|---:|
-| Heuristic ranker | 0,2503 | 0,2590 |
-| Pairwise logistic | 0,2505 | 0,2589 |
-| Logistic C=1.0 | 0,2505 | 0,2590 |
-| Logistic C=0.2 | 0,2505 | 0,2590 |
-| Random forest | 0,2505 | 0,2590 |
-| Histogram gradient boosting | 0,2504 | 0,2589 |
+| MRR – matched entries only | 1,0000 | 1,0000 |
+| MRR – all labeled entries | 0,7073 | 0,8846 |
+| Hit rate – all labeled entries | 0,7073 | 0,8846 |
+| Total labeled queries | 82 | 104 |
+| Hits | 58 | 92 |
+| Unranked | 24 | 12 |
 
-Pipeline chọn `pairwise_logistic`. Tuy nhiên, chênh lệch giữa các mô hình rất nhỏ, do đó kết quả chưa chứng minh được ưu thế rõ rệt của mô hình học máy so với baseline heuristic.
+Trên test set, 92/104 labeled queries có kết quả được xếp hạng; 12 queries còn lại không được xếp hạng. MRR = 1,0000 trên matched entries only không đại diện cho toàn bộ test set, vì chỉ xét 92? Không: chỉ xét các entry có ground truth nằm trong candidate list.
 
-Báo cáo đánh giá đầy đủ được lưu trong `m3_eval_report.json`.
+Kết quả cần được diễn giải cùng phạm vi ground truth và candidate list, không xem MRR matched entries only là độ chính xác tổng thể của mô hình.
+
+## 4. Phạm vi kết quả
+
+Các số liệu trên là kết quả đánh giá của shard Member 5 trong group M3 final. Báo cáo tổng hợp được lưu trong `m3_eval_report.json`; trạng thái kiểm định export được lưu trong `verification.json`.

@@ -1,4 +1,4 @@
-﻿format: jb-book
+format: jb-book
 root: index
 chapters:
   - file: milestone-1/index
@@ -21,3 +21,4 @@ chapters:
       - file: milestone-3/labeling-and-split
       - file: milestone-3/model-evaluation
       - file: milestone-3/limitations-and-predictions
+      - file: milestone-3/member-5-evaluation
